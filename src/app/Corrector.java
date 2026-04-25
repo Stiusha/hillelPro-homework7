@@ -3,15 +3,19 @@ package app;
 public class Corrector {
 
     public String handleData(String[] strs) {
-        String[] replacedStrs = new String[strs.length];
+        StringBuilder stringBuilder = new StringBuilder();
+
         for (int i = 0; i < strs.length; i++) {
             String str = strs[i];
             if (str.contains("b")) {
                 str = str.replace("b", "o");
             }
-            replacedStrs[i] = String.format("%d) %s", i + 1, str);
+            stringBuilder.append(i + 1).append(") ").append(str);
+            if (i != strs.length - 1) {
+                stringBuilder.append("\n");
+            }
         }
-        return String.join("\n", replacedStrs);
+        return stringBuilder.toString();
     }
 }
 
